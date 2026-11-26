@@ -40,7 +40,7 @@ layout, sites, or habits. The author's personal style file is not shipped.
 
 | # | Decision |
 |---|---|
-| D1 | One skill, name `jungle-deck`. Source: `~/dev/krafton-jungle/skills/jungle-deck/`, its own git repo, public remote `benjohnbill/jungle-deck`. Installed by symlink into `~/.claude/skills/`, like `jungle-close` |
+| D1 | One skill, name `jungle-deck`. Source: `~/dev/learning/krafton-jungle/skills/jungle-deck/`, its own git repo, public remote `benjohnbill/jungle-deck`. Installed by symlink into `~/.claude/skills/`, like `jungle-close` |
 | D2 | Start: `/jungle-deck` only, optionally with words such as `/jungle-deck 이어서` (2026-11-05: `disable-model-invocation: true`, so speech does not start the skill and the description costs no context). Inside a running skill, "발표 자료 게시" moves to `publish` (`reference/revise.md`). The skill answers the old words "발표 덱" and "덱 게시" with "발표 자료" |
 | D3 | Phases: `grill → design → build → revise → publish → done`. No rehearsal phase |
 | D4 | State lives in `BRIEF.md`, never only in the conversation. Its front matter holds `phase:`. On every call the skill reads BRIEF.md and resumes at that phase. A finished phase is skipped. BRIEF.md replaces handoff documents |
