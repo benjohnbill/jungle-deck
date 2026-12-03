@@ -84,6 +84,7 @@ class VendorTest(unittest.TestCase):
                 check=True, capture_output=True).stdout
             self.assertEqual((VENDOR / name).read_bytes(), upstream, name)
 
+
 class AdrNumbersTest(unittest.TestCase):
     def test_each_adr_number_is_used_once(self):
         # Two branches can each add the next number; a rebase then keeps both.
