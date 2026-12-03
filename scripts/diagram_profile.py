@@ -7,7 +7,7 @@ the shipped one, and a `.diagram-design` file in the project root selects
 it (vendor/diagram-design/references/profiles.md). This script makes the
 profile from the vendored style guide. Every color and font becomes a deck
 token (`var(--paper)`, `var(--font-body)`, ...), so a figure takes the
-colors of the deck it sits in. ADR 0002 records why.
+colors of the deck it sits in. ADR 0003 records why.
 
     diagram_profile.py --marker <save folder>
 

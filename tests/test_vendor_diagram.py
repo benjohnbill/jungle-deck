@@ -1,4 +1,4 @@
-"""Contract checks for the vendored diagram-design copy (ADR 0002).
+"""Contract checks for the vendored diagram-design copy (ADR 0003).
 
 The copy is unmodified upstream, so these tests check what jungle-deck relies
 on: the scripts run on this Python, the export keeps deck tokens and steps,

@@ -1,7 +1,7 @@
 ---
 scope: The build phase (SPEC D9, D10, D13): stage template, style from the Design section, images, filling slides and notes from BRIEF.md, viewport check, usage guidance
 authority: SPEC.md D7, D9, D10, D13. tests/test_build_revise_reference.py checks the rules here
-status: revised 2026-12-03 (figures through unmodified diagram-design, ADR 0002); ran on a real presentation before the figures change (author's report 2026-11-04). Figures have not run on a real presentation
+status: revised 2026-12-03 (figures through unmodified diagram-design, ADR 0003); ran on a real presentation before the figures change (author's report 2026-11-04). Figures have not run on a real presentation
 ---
 
 # Build phase
@@ -66,7 +66,7 @@ Fill each slide from its row in `BRIEF.md`.
 
 The presentation is visual first. A slide whose `Show` line names an order, a branch, a path, a layout, or a quantity gets a figure under its thesis, with `data-step` reveals. Use bullets only for a list with no shape.
 
-The slide belongs to jungle-deck, the diagram belongs to diagram-design (ADR 0002). `vendor/diagram-design/` is an unmodified upstream copy. Follow its `SKILL.md` for the diagram: type, layout, connectors, labels, checks. The rules in this section are standing instructions for it, and they win where the two disagree.
+The slide belongs to jungle-deck, the diagram belongs to diagram-design (ADR 0003). `vendor/diagram-design/` is an unmodified upstream copy. Follow its `SKILL.md` for the diagram: type, layout, connectors, labels, checks. The rules in this section are standing instructions for it, and they win where the two disagree.
 
 - A few labeled boxes that the student may retype: HTML boxes with the class `box`. Arrows, a sequence, a flowchart, a memory layout, or a chart: one diagram-design figure, inlined as an `<svg>`. Edit mode cannot change SVG text, so the student asks for a figure change in revise.
 - Never link an `.svg` file. The revise server does not serve it.

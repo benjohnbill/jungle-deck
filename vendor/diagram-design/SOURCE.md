@@ -10,7 +10,7 @@ to upstream.
   (2026-12-01, copied 2026-12-03)
 - Edited files: none.
 
-jungle-deck adapts to this copy from outside it (ADR 0002):
+jungle-deck adapts to this copy from outside it (ADR 0003):
 
 - `reference/build.md` § Figures holds the slide rules and the order of
   the steps.

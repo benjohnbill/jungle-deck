@@ -59,7 +59,7 @@ layout, sites, or habits. The author's personal style file is not shipped.
 | D17 | `design` phase, between `grill` and `build`. (1) With `design_md` set: "이번에도 이 스타일로 갈까요?" — yes: confirm the accent, then done. (2) Else, or no: ask "원하는 디자인 레퍼런스가 있어요? (사이트 URL, 이미지, DESIGN.md)" and "getdesign.md 레퍼런스 중에서 고를까요?". (3) Style source, first that applies: the student's reference > a getdesign.md pick (D25) > `frontend-slides` style discovery > vendored presets. (4) Two or three previews, the student picks, then the accent. (5) Record `source`, tokens, accent, and the accent's source key in the `Design` section of BRIEF.md. Move to `build` only on the student's confirmation. A dark-canvas reference: warn about the bright room, allow it |
 | D18 | Dropped 2026-11-04. The repo README is the landing page (D26), and `docs/examples/pintos-syscall/index.html` lists the example decks. No separate template page |
 | D19 | Verification state is written into the skill. After this revision, every phase is an unverified draft. `revise` and `publish` are first verified on a nearly finished presentation; `grill`, `design`, and `build` on the next new one. The manual checks under "Verification plan" are recorded in the phase files as they pass |
-| D20 | Portability (2026-10-07; floor raised to 3.9 on 2026-12-03, ADR 0002): the skill runs on macOS, Windows, Linux, and WSL. The downloads folder default is detected per OS, and the student confirms it into `downloads_dir`; on WSL with no answer, ask, do not guess. Python 3.9 or later: the first run tries `python3`, `python`, `py -3` and records the first that works as `python_cmd`. Check again only when it is empty or fails. Never install Python |
+| D20 | Portability (2026-10-07; floor raised to 3.9 on 2026-12-03, ADR 0003): the skill runs on macOS, Windows, Linux, and WSL. The downloads folder default is detected per OS, and the student confirms it into `downloads_dir`; on WSL with no answer, ask, do not guess. Python 3.9 or later: the first run tries `python3`, `python`, `py -3` and records the first that works as `python_cmd`. Check again only when it is empty or fails. Never install Python |
 | D21 | The week number is optional. Read it silently from a `week\d+` part of the save path into BRIEF.md `week:`; never ask for it. With no week: the title slide drops its week line, `publish.py --week` is omitted, the Pages path has no week folder, and no index card is added |
 | D22 | Shared context is general (see the next section). It must hold for C weeks, Pintos weeks, and the later Python and AI weeks. Evidence is real output the student ran — test results or terminal logs — never invented, and not tied to a named toolchain |
 | D23 | An existing BRIEF.md in the old format is recognized by `phase:` + `slug:` + `deck:` in its front matter. Migration adds `kind: jungle-deck`, and `created` from the date of the first commit that touched the BRIEF, else `updated`. At `phase: grill`, add each new slot (metadata, story frame questions, title slide, script, design) as `TBD` and keep the filled slots; the old `Conclusion` slot maps to the title slide. At `build` or later, change nothing else |
@@ -216,11 +216,11 @@ jungle-deck/
 │  ├─ pull_edits.py         # D11 fallback merge by section id
 │  ├─ serve.py              # D11 revise server
 │  ├─ downloads_dir.py      # D20 downloads folder per OS
-│  ├─ diagram_profile.py    # ADR 0002 diagram-design profile and marker
+│  ├─ diagram_profile.py    # ADR 0003 diagram-design profile and marker
 │  └─ publish.py            # D12 copy, cmp, poll, assets, card link check (no push)
 ├─ tests/                   # unittest; contract tests for the reference files
 ├─ vendor/frontend-slides/  # viewport-base.css etc. + MIT LICENSE
-├─ vendor/diagram-design/   # unmodified upstream skill folder (ADR 0002) + MIT LICENSE
+├─ vendor/diagram-design/   # unmodified upstream skill folder (ADR 0003) + MIT LICENSE
 └─ .gitignore               # jungle-deck.local.md
 ```
 
