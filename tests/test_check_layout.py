@@ -191,6 +191,8 @@ class Render(unittest.TestCase):
             self.assertEqual(os.listdir(d), ["deck.html"], "the measuring copy is removed")
         return code, out.splitlines(), err
 
+    @unittest.skipUnless(os.environ.get("CI") or os.environ.get("JD_SLOW"),
+                         "waits out every font and load timeout (~34 s); set JD_SLOW=1, CI runs it")
     def test_a_web_font_that_never_loads_does_not_hang_the_check(self):
         # A Google Fonts link with no network blocked `load` for good (Run A, 2026-10-26).
         dead = '<link rel="stylesheet" href="http://10.255.255.1/font.css">'
