@@ -46,8 +46,8 @@ class PythonCheck(unittest.TestCase):
         self.assertNotIn(-1, order, order)
         self.assertEqual(order, sorted(order))
 
-    def test_requires_3_8(self):
-        self.assertIn("3.8", self.body)
+    def test_requires_3_9(self):
+        self.assertIn("3.9", self.body)
 
     def test_records_python_cmd_and_never_installs(self):
         self.assertIn("`python_cmd`", self.body)
@@ -74,7 +74,7 @@ class DownloadsDir(unittest.TestCase):
         self.assertNotIn("`downloads_dir`", section(text, "First-run questions"))
 
     def test_readme_names_the_python_requirement(self):
-        self.assertIn("Python 3.8", (ROOT / "README.md").read_text(encoding="utf-8"))
+        self.assertIn("Python 3.9", (ROOT / "README.md").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

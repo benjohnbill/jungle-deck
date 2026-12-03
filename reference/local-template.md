@@ -124,16 +124,16 @@ For a team deck, also add `data-scope="team"` after `data-kind`. An index with a
 
 ## Python check
 
-The scripts need Python 3.8 or later. Run this check on the first run,
+The scripts need Python 3.9 or later. Run this check on the first run,
 when `python_cmd` is empty, or when the recorded command fails. A command
 that works is not checked again.
 
 1. Run each command with `--version`, in this order, and stop at the
-   first one that prints `Python 3.8` or later: `python3`, `python`,
+   first one that prints `Python 3.9` or later: `python3`, `python`,
    `py -3`. On Windows, `python` can be a Microsoft Store stub that
    prints no version; treat it as a failure.
 2. Write that command (without `--version`) to `python_cmd`.
-3. If no command passes, tell the student Python 3.8 or later is
+3. If no command passes, tell the student Python 3.9 or later is
    required, and give the install source for their OS: python.org
    (Windows, macOS), Homebrew `brew install python` (macOS), or the
    system package manager, for example `sudo apt install python3`

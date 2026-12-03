@@ -57,7 +57,7 @@ Agents: if a path named here does not exist, report it to the owner.
 ## 준비물
 
 - Claude Code (macOS, Windows, Linux, WSL).
-- Python 3.8 이상. 처음 실행할 때 스킬이 쓸 수 있는 명령(`python3`, `python`, `py -3`)을 찾아요. 없으면 OS에 맞는 설치 방법을 알려 주고 멈춰요. 직접 설치하지는 않아요.
+- Python 3.9 이상. 처음 실행할 때 스킬이 쓸 수 있는 명령(`python3`, `python`, `py -3`)을 찾아요. 없으면 OS에 맞는 설치 방법을 알려 주고 멈춰요. 직접 설치하지는 않아요.
 - git.
 
 다음 도구는 없어도 돼요. 없으면 스킬이 대신할 방법을 써요.
@@ -97,7 +97,7 @@ Agents: if a path named here does not exist, report it to the owner.
 ## 크레딧
 
 - 슬라이드 스타일, 뷰포트 기본 CSS, HTML 템플릿: Zara Zhang의 [frontend-slides](https://github.com/zarazhangrui/frontend-slides), MIT 라이선스. 가져온 커밋은 `vendor/frontend-slides/SOURCE.md`에 있어요.
-- 도식 규칙과 검사 스크립트: Cathryn Lavery의 [diagram-design](https://github.com/cathrynlavery/diagram-design), MIT 라이선스. 가져온 커밋과 고친 내용은 `vendor/diagram-design/SOURCE.md`에 있어요.
+- 도식 규칙과 검사 스크립트: Cathryn Lavery의 [diagram-design](https://github.com/cathrynlavery/diagram-design), MIT 라이선스. 가져온 커밋은 `vendor/diagram-design/SOURCE.md`에 있어요.
 
 ## 라이선스
 

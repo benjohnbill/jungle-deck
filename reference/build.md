@@ -1,7 +1,7 @@
 ---
 scope: The build phase (SPEC D9, D10, D13): stage template, style from the Design section, images, filling slides and notes from BRIEF.md, viewport check, usage guidance
 authority: SPEC.md D7, D9, D10, D13. tests/test_build_revise_reference.py checks the rules here
-status: revised 2026-10-29 (figures); ran on a real presentation before the figures change (author's report 2026-11-04). Figures have not run on a real presentation
+status: revised 2026-12-03 (figures through unmodified diagram-design, ADR 0002); ran on a real presentation before the figures change (author's report 2026-11-04). Figures have not run on a real presentation
 ---
 
 # Build phase
@@ -66,10 +66,58 @@ Fill each slide from its row in `BRIEF.md`.
 
 The presentation is visual first. A slide whose `Show` line names an order, a branch, a path, a layout, or a quantity gets a figure under its thesis, with `data-step` reveals. Use bullets only for a list with no shape.
 
-- Read `vendor/diagram-design/SKILL.md` before the first figure, and follow its slide-scale overrides.
-- Draw only what the `Show` line names (D10: selecting by the thesis is not cutting for time).
-- A few labeled boxes that the student may retype: HTML boxes with the class `box`. Arrows, a sequence, a flowchart, a memory layout, or a chart: one inline `<svg>`. Edit mode cannot change SVG text, so the student asks for a figure change in revise.
+The slide belongs to jungle-deck, the diagram belongs to diagram-design (ADR 0002). `vendor/diagram-design/` is an unmodified upstream copy. Follow its `SKILL.md` for the diagram: type, layout, connectors, labels, checks. The rules in this section are standing instructions for it, and they win where the two disagree.
+
+- A few labeled boxes that the student may retype: HTML boxes with the class `box`. Arrows, a sequence, a flowchart, a memory layout, or a chart: one diagram-design figure, inlined as an `<svg>`. Edit mode cannot change SVG text, so the student asks for a figure change in revise.
 - Never link an `.svg` file. The revise server does not serve it.
+
+### Before the first figure
+
+Run once per presentation, from the skill directory:
+
+```
+<python_cmd> scripts/diagram_profile.py --marker <save folder>
+```
+
+It writes the diagram-design profile `jungle-deck` to `~/.diagram-design/profiles/jungle-deck.md` and the marker `<save folder>/.diagram-design` (`profile: jungle-deck`). For diagram-design, the project root is the save folder. The profile maps every color and font to a deck token, so the style-guide gate passes and asks nothing. Exit 1: the save folder has a marker for another profile. Show it to the student and ask before you change it. Exit 2: the vendored style guide changed shape. Stop the figures and report it (see "Verification state" in `SKILL.md`).
+
+### Standing instructions for diagram-design
+
+- **Work unattended.** Do not stop at "Confirm before drawing" or at the output dials. Decide the type, the size, and the cuts yourself, and put them in one line of your report, with what you left out.
+- **Select before you draw.** Your input is the slide's row in `BRIEF.md`: the thesis, the `Show` line, and the slide's notes. Draw only what the `Show` line names. With no `Show` line, draw only what the thesis and the notes name (D10: selecting by the thesis is not cutting for time). When the audience needs one neighbour to place the point, keep it as one node in `muted` with no accent and no step of its own. Put the accent on the path the speaker talks through, and only there.
+- **Budget.** 6 or fewer nodes, rows, or bars, and 4 or fewer steps. When the `Show` line needs more, the slide holds two points: split it into two slides and report the split.
+- **Nodes state the mechanism and its condition.** Name the concrete thing in each node: the function, field, register, or value (`sys_write()`, `f->R.rax`). Label each branch and transition with the real condition (`fd == 1`, `!is_user_vaddr(buf)`). Take these words from the slide's notes. Identifiers are technical content, so they keep their case and use the mono font, also in node names. The all-caps, 14-character limit for arrow labels (diagram-design § 6 rule 2) applies to plain words only.
+- **No motion layer.** Do not use `data-motion-*` or a script. Put each story beat in `<g data-step="N">`, numbered 1, 2, … in the order of the notes (`▸N`). Context the audience needs from the start (actors, lifelines, axes) has no `data-step`. stage.html reveals `[data-step]`. Put a needed `transform` on a nested `<g>`: the stage's CSS `transform` replaces a `transform` attribute on the step group itself.
+
+### Size, type, and contrast on a projector
+
+- **The slot sets the viewBox.** A full-width slot under a slide heading is about 1180 × 440 px at 1280×720. Use the `presentation` type ramp of `references/output-spec.md` with a viewBox no larger than the slot: `0 0 1160 440` for a full-width slot, `0 0 560 440` for a half-width one. Do not use the `slide-16x9` preset: it fills the whole slide, and in the slot it renders at about 0.6 scale. A wide slot can turn a top-down type (a flowchart) left to right. Keep the type's exit rules.
+- **Type floor.** In viewBox units: 16 or more for node names, 14 or more for every other label (conditions, arrow labels, sublabels, values, group names), 12 or more for ticks, tags, and eyebrows. These floors replace the role sizes in `output-spec.md` and in the profile's Typography table, and nothing goes below 12, also where `output-spec.md` allows a dense-annotation exception. When text does not fit, cut words or split the figure.
+- **Lines and fills.** Lines that carry meaning (node border, connector, lifeline, axis, divider) are a solid color with no `opacity`: stroke 2 for node borders and connectors, 1.5 for lifelines and dividers, 3 for the focal node and the headline path. A node fill must measure 1.25:1 or more against the slot background, or it is decoration. The profile's `paper-2` (the 12% ink mix) passes on light and dark decks.
+- **Measure contrast with the deck's real values.** The profile holds `var(--…)`, not hex values. Resolve each color against the deck's `:root` hex values (and each `color-mix()` fill) before you apply the contrast contract of `references/style-guide.md`.
+
+### Build one figure
+
+Each figure has a working file: `<save folder>/figures/<section id>-fig.html` (`s3-fig.html`; a second figure on one slide is `s3-fig2.html`). The file name sets the ids of the figure, so it must be unique in the deck. Keep the working files: revise changes a figure there.
+
+1. Write the working file as diagram-design's `SKILL.md` § 10 says, from `assets/template.html`. Remove the Google Fonts `<link>`: the profile's font source is `system`. Replace the template's `:root` block (its `--color-*` and `--font-*` hex and font tokens) with an `html { … }` rule that sets the deck's base tokens and fonts (`--paper`, `--ink`, `--acc`, `--mut`, `--grid`, `--panel`, `--font-body`, `--font-mono`) to the deck's values, and point the page rules at them. This rule only previews the figure in the deck's colors. Never set the tokens on `:root`: the export carries `:root` into the SVG, and the figure then ignores the deck's theme. Leave the SVG's own colors as the profile's tokens.
+2. Run diagram-design's checks from the skill directory, and fix every finding as the message says:
+
+   ```
+   <python_cmd> vendor/diagram-design/scripts/self_check.py --offline <working file>
+   <python_cmd> vendor/diagram-design/scripts/verify_geometry.py <working file>
+   ```
+
+   `<python_cmd>` replaces every `python3` in a diagram-design command.
+3. Render and look (diagram-design § 10, step 6) only when `vendor/diagram-design/scripts/export_png.py` runs. It needs Playwright. When it fails to start, skip this step: "Check the render" and the student's preview cover it.
+4. Export the figure:
+
+   ```
+   <python_cmd> vendor/diagram-design/scripts/export_svg.py --system-fonts <working file> <save folder>/figures/<section id>-fig.svg
+   ```
+
+   The export scopes the figure's CSS to its root id, prefixes its `<defs>` ids, and keeps `data-step`. This step is jungle-deck's export request, so diagram-design § 12 ("never produce export files unprompted") does not block it.
+5. Put the exported `<svg>…</svg>` into the slot on the slide, without the `<?xml …?>` line, and delete the `.svg` file. Add `style="width:100%; max-height:70vh; display:block"` to the `<svg>` tag. Change nothing outside the slot.
 
 ## Time is background
 

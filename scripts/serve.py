@@ -11,7 +11,7 @@ When an agent edit overwrote the words of a student save, the page either
 re-sends that save with "restore": true (logged as `restore`) or POSTs
 /keep (logged as `keep`) to accept the agent's words (issue #30).
 
-Stdlib only, Python 3.8+. Binds 127.0.0.1 only.
+Stdlib only, Python 3.9+. Binds 127.0.0.1 only.
 
   <python_cmd> scripts/serve.py --deck <save folder>/<slug>.html
 """
