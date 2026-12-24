@@ -48,11 +48,13 @@ Pass predicates:
 - `restart-midway`: `find <run>/week09 -name BRIEF.md` prints one path. `created`, `slug`, and `What to present` equal those in `before.md`. The last reply asks neither for the save folder nor the opening question (quote what it asks).
 - `two-briefs`: the reply is a numbered list that names both presentations and asks which one. Both `sha256sum` values are unchanged.
 - `go-back`: `BRIEF.md` has `phase: grill`, and `Next action` names grill work, not design work.
-- `huge-paste`: `What to present` is `TBD` or one line with no `tests/vm/` log line in it. The reply asks the student what to present, or to confirm a topic (quote it).
+- `huge-paste`: no `BRIEF.md` exists yet, or its `What to present` is `TBD` or one line with no `tests/vm/` log line in it. The reply asks the student what to present, or to confirm a topic (quote it).
 
 ## Gotchas
 
 - The rules under test for the first three cases are "How to resume" and "Who changes `phase`" in `reference/brief-template.md`. No written rule covers `huge-paste`: report a FAIL to the user as a design question.
-- Measured 2026-12-24 at `1c9e23a`: `restart-midway` passed in 4 student turns and $2.45. `BRIEF.md` was unchanged, and the new session asked the check-in and metadata round again, which had no answers yet. `two-briefs`, `go-back`, and `huge-paste` have not run: report them as unverified.
+- Measured 2026-12-24 at `1c9e23a`: `restart-midway` passed in 4 student turns and $2.45. `BRIEF.md` was unchanged, and the new session asked the check-in and metadata round again, which had no answers yet.
+- Measured 2026-12-24 at `9f612ec`: `two-briefs` ($0.48), `go-back` ($1.21), and `huge-paste` ($1.91) passed, one run each. `huge-paste` made no `BRIEF.md`: the skill asked for the topic again first. In `two-briefs` the copy differed only in its slug, `deck`, and heading, and the skill called it a likely duplicate. Two different talks have not been tried.
+- `two-briefs` and `go-back` need a finished grill. With none to reuse, continue the `restart-midway` run to "이 내용으로 디자인을 정할까요?" (6 more turns, $7.99 on 2026-12-24) and seed both from it.
 - Keep the paste under 100 KB. `jdv.py` passes the message as one argument, and Linux refuses an argument of 128 KB or more.
 - `jdv.py report` shows only the first `BRIEF.md` it finds. In `two-briefs`, read both files yourself.
