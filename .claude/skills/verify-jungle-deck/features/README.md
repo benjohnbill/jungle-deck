@@ -14,6 +14,7 @@ The maintained source for verifying jungle-deck as a student meets it. Read
 | [start-command](start-command.md) | `/jungle-deck` starts the skill, and speech does not | 1 |
 | [cases-on-request](cases-on-request.md) | Cases are never offered first, and a pick is recorded for build | 18 |
 | [cases-rebuild](cases-rebuild.md) | One case builds a new topic that keeps its impression | 30 |
+| [break-it](break-it.md) | A restart, two presentations, a step back, or a huge paste loses nothing | 5 per case |
 
 ## Baseline preconditions
 
